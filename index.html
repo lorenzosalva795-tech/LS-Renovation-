@@ -8,33 +8,56 @@
 <style>
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f4f4;
 }
 
 /* HEADER */
 header {
-  background: #111;
-  padding: 15px;
-  text-align: center;
+  background: linear-gradient(90deg, #0b3d2e, #1f7a5c);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-header img {
-  height: 70px;
+header h1 {
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 /* HERO */
 .hero {
-  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-  url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80');
-  background-size: cover;
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c') center/cover;
   color: white;
-  text-align: center;
-  padding: 80px 20px;
+  padding: 100px 20px;
+  text-align: left;
 }
 
-.hero h1 {
-  font-size: 32px;
+.hero h2 {
+  font-size: 40px;
+  max-width: 600px;
+}
+
+.hero ul {
+  list-style: none;
+  padding: 0;
+}
+
+.hero li {
+  margin: 10px 0;
+}
+
+.hero li::before {
+  content: "✔ ";
+  color: #00ff9c;
 }
 
 .btn {
@@ -62,27 +85,58 @@ header img {
 }
 
 .card {
-  background: #eee;
-  margin: 10px;
+  background: #f9f9f9;
+  margin: 15px;
   padding: 20px;
   width: 200px;
-  border-radius: 8px;
-  font-weight: bold;
+  border-radius: 10px;
+}
+
+/* GALLERY */
+.gallery {
+  padding: 50px 20px;
+}
+
+.gallery h2 {
+  text-align: center;
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.images img {
+  width: 20%;
+  height: 200px;
+  object-fit: cover;
 }
 
 /* CONTACT */
 .contact {
-  background: #111;
+  background: #1f7a5c;
   color: white;
   text-align: center;
   padding: 50px 20px;
 }
 
+/* FOOTER */
 footer {
-  background: black;
+  background: #0b3d2e;
   color: white;
   text-align: center;
   padding: 15px;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+  .images img {
+    width: 100%;
+  }
+
+  header {
+    flex-direction: column;
+  }
 }
 </style>
 </head>
@@ -90,25 +144,48 @@ footer {
 <body>
 
 <header>
-  <img src="logo.jpg" alt="LS Rénovation">
+  <h1>LS Rénovation</h1>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#">Services</a>
+    <a href="#">Réalisations</a>
+    <a href="#">Contact</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <h1>Rénovation façade & toiture</h1>
-  <p>+10 ans d'expérience • Travail soigné • Intervention rapide</p>
+  <h2>Expert en rénovation et entretien</h2>
+  <ul>
+    <li>Nettoyage façade, toiture</li>
+    <li>Peinture façade et toiture</li>
+    <li>Traitement anti-mousse</li>
+    <li>Hydrofugation</li>
+  </ul>
 
-  <a href="tel:0604421828" class="btn">📞 Devis gratuit</a>
+  <a href="tel:0604421828" class="btn">📞 Appeler maintenant</a>
 </section>
 
 <section class="services">
   <h2>Nos services</h2>
 
   <div class="cards">
-    <div class="card">Nettoyage façade</div>
-    <div class="card">Peinture toiture</div>
-    <div class="card">Anti-mousse</div>
+    <div class="card">Nettoyage</div>
+    <div class="card">Peinture</div>
+    <div class="card">Traitement</div>
     <div class="card">Hydrofugation</div>
     <div class="card">Maçonnerie</div>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Nos réalisations</h2>
+
+  <div class="images">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+    <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6">
+    <img src="https://images.unsplash.com/photo-1597007030739-6d2e7f6c2c58">
   </div>
 </section>
 
@@ -116,13 +193,11 @@ footer {
   <h2>Contact</h2>
   <p>📞 06 04 42 18 28</p>
   <p>✉️ ls.renovation22@gmail.com</p>
-  <p>Disponible 7j/7</p>
-
-  <a href="tel:0604421828" class="btn">Appeler maintenant</a>
+  <p>Disponible 7j/7 - Intervention rapide</p>
 </section>
 
 <footer>
-  © 2026 LS Rénovation
+  © 2026 LS Rénovation - Tous droits réservés
 </footer>
 
 </body>
